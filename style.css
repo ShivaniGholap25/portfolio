@@ -63,7 +63,7 @@ body,#contact,header{transition:background-color .5s,box-shadow .5s,color .5s}
 /* Hero */
 header.wrap{
   position:relative;display:grid;grid-template-columns:minmax(0,1fr) clamp(200px,27vw,260px);
-  align-items:center;gap:48px;padding-block:clamp(56px,9vh,96px);
+  min-height:100svh;align-content:center;align-items:center;gap:48px;padding-block:clamp(56px,9vh,96px);
   background:var(--hero);color:#fff
 }
 #sky{position:absolute;top:0;left:50%;width:100vw;height:100%;transform:translateX(-50%)}
@@ -95,7 +95,7 @@ header img{
 }
 @keyframes portrait-float{50%{translate:0 -5px}}
 @media (max-width:700px){
-  header.wrap{grid-template-columns:minmax(0,1fr);gap:32px;padding-block:40px 24px}
+  header.wrap{grid-template-columns:minmax(0,1fr);gap:32px;padding-block:40px}
   header img{order:-1;width:min(44vw,170px);justify-self:center}
 }
 @media (max-width:440px){
@@ -107,11 +107,23 @@ header img{
 footer.wrap{padding-top:24px;padding-bottom:32px}
 
 /* Projects */
-#projects{grid-template-columns:minmax(0,1fr);gap:24px}
+#projects{
+  --heading-space:clamp(40px,5vw,64px);
+  position:relative;isolation:isolate;grid-template-columns:minmax(0,1fr);
+  padding-top:var(--heading-space);gap:var(--heading-space)
+}
+/* Extend only the background past the content column. */
+#projects::before,#projects::after{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:currentColor;box-shadow:0 0 0 100vw currentColor;clip-path:inset(0 -100vw)
+}
+#projects::before{color:color-mix(in srgb,var(--hero) 65%,var(--card))}
+#projects::after{bottom:auto;height:1px;color:color-mix(in srgb,var(--accent) 24%,transparent)}
 #projects .projects-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 #projects .project-card{
   display:flex;flex-direction:column;overflow:hidden;
-  background:var(--card);border:1px solid var(--line);border-radius:12px
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  box-shadow:0 6px 20px rgb(0 0 0 / 16%)
 }
 #projects img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
 #projects .project-body{display:flex;flex-direction:column;flex:1;padding:clamp(18px,3vw,24px)}
