@@ -1,1 +1,131 @@
-﻿placeholder
+:root{color-scheme:light;--bg:#fff;--text:#18212b;--muted:#586574;--line:#dde2e8;--accent:#1d4f91}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#12171d;--text:#e8ecf1;--muted:#a0abb8;--line:#2b343f;--accent:#8ab4f0}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--text);font:17px/1.6 "Schibsted Grotesk",system-ui,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav{display:flex;flex-wrap:wrap;gap:8px 24px;padding-top:24px;padding-bottom:24px;font-size:15px}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--accent)}
+nav .name{color:var(--text);font-weight:700;margin-right:auto}
+header{display:grid;grid-template-columns:1fr 220px;gap:48px;align-items:center;padding-top:56px;padding-bottom:72px}
+h1{font-size:clamp(2.2rem,6vw,3.4rem);line-height:1.1;letter-spacing:-.02em}
+header p{color:var(--muted);font-size:1.15rem;max-width:34em;margin:20px 0 28px}
+header img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px}
+.actions{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+.button{background:var(--accent);color:var(--bg);padding:10px 20px;border-radius:5px;text-decoration:none;font-weight:500}
+section{display:grid;grid-template-columns:200px 1fr;gap:32px;border-top:1px solid var(--line);padding-top:48px;padding-bottom:48px}
+h2{font-size:1.15rem}
+h3{font-size:1.05rem;line-height:1.4}
+.item+.item{margin-top:28px}
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px}
+.meta{color:var(--muted);font-size:15px}
+p+p{margin-top:14px}
+ul{padding-left:18px}
+dl{display:grid;grid-template-columns:170px 1fr;gap:10px 16px}
+dt{font-weight:500}
+details{margin-top:20px}
+summary{cursor:pointer;color:var(--accent)}
+details ul{margin-top:12px}
+footer{border-top:1px solid var(--line);padding-top:24px;padding-bottom:32px}
+@media (max-width:700px){
+header{grid-template-columns:1fr;gap:28px;padding-top:24px}
+header img{order:-1;width:150px}
+section,dl{grid-template-columns:1fr;gap:16px}
+dd{margin-top:-14px}
+}
+.progress{position:fixed;top:0;left:0;right:0;height:3px;background:var(--accent);transform-origin:0 50%;transform:scaleX(0);z-index:5}
+.item h3 a{display:inline-block}
+.button{display:inline-block}
+
+/* ---------- Colour and layout ---------- */
+:root{--hero:#17337a;--sun:#ffc93c;--card:#f3f6fc}
+@media (prefers-color-scheme:dark){:root{--hero:#152a5e;--card:#1b232d}}
+body{overflow-x:hidden}
+.progress{background:var(--sun);height:4px}
+
+header{background:var(--hero);color:#fff;box-shadow:0 0 0 100vmax var(--hero);clip-path:inset(0 -100vmax);grid-template-columns:1fr 260px;padding-top:80px;padding-bottom:88px}
+header h1{font-size:clamp(2.6rem,8vw,4.6rem)}
+header p{color:#dbe4fb}
+header a{color:#fff}
+header a:focus-visible{outline-color:var(--sun)}
+header .button{background:var(--sun);color:#17213a;font-weight:700}
+header img{box-shadow:18px 18px 0 var(--sun)}
+
+h2{font-size:1.5rem;letter-spacing:-.01em}
+section{border-top:0;padding-top:64px;padding-bottom:24px}
+
+#experience .item{border-left:3px solid var(--line);padding-left:20px;transition:border-color .2s}
+#experience .item:hover{border-color:var(--accent)}
+
+dd{display:flex;flex-wrap:wrap;gap:8px}
+dd span{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:4px 12px;font-size:15px}
+
+#contact{margin-top:40px;margin-bottom:48px;background:var(--hero);color:#fff;border-radius:12px;padding:44px 32px}
+#contact a{color:var(--sun);font-size:clamp(1rem,4vw,1.6rem);font-weight:700;overflow-wrap:anywhere}
+
+@media (max-width:700px){
+header{grid-template-columns:1fr;padding-top:40px;padding-bottom:56px}
+header img{width:170px}
+dd{margin-top:-8px}
+}
+
+/* ---------- Dark theme ---------- */
+:root{color-scheme:dark;--bg:#120e22;--hero:#120e22;--card:#1d1736;--text:#f1eefb;--muted:#b4adcf;--line:#332a55;--accent:#4de1c1;--sun:#4de1c1}
+body,#contact,header{transition:background-color .5s,box-shadow .5s,color .5s}
+header{position:relative;min-height:88vh;align-content:center}
+#sky{position:absolute;top:0;left:50%;width:100vw;height:100%;transform:translateX(-50%)}
+header>div,header>img{position:relative}
+header img{border-radius:999px 999px 8px 8px;box-shadow:0 0 0 8px var(--bg),0 0 0 10px var(--sun)}
+#contact{background:var(--card)}
+#experience .item{position:relative;border-left:2px solid var(--line);margin:0;padding-bottom:30px}
+#experience .item::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+@media (min-width:1280px){
+body>nav.wrap{position:fixed;top:0;bottom:0;left:0;width:150px;margin:0;flex-direction:column;justify-content:center;flex-wrap:nowrap;z-index:4}
+body>nav .name{margin:0 0 16px}
+}
+@media (max-width:700px){header{min-height:0}}
+
+/* Restore vertical spacing that .wrap was cancelling */
+nav.wrap{padding-top:24px;padding-bottom:24px}
+header.wrap{padding-top:80px;padding-bottom:88px}
+footer.wrap{padding-top:24px;padding-bottom:32px}
+@media (max-width:700px){header.wrap{padding-top:40px;padding-bottom:56px}}
+/* Projects — keep the original card grid independent of the main content width. */
+#projects{
+  --bg:#050A0F;--bg3:#0F1923;--accent:#7DF9FF;--accent2:#A78BFA;
+  --muted:#6B8CA0;--border:rgba(125,249,255,.12);--card:rgba(15,25,35,.8);
+  display:block;min-height:100vh;position:relative;
+  margin-inline:calc(50% - 50vw);padding:80px 80px 80px 132px;
+  background:var(--bg);color:#E8F4F8;font:16px/normal Inter,sans-serif
+}
+@media (max-width:900px){#projects{padding:60px 24px}}
+#projects .sec-label{font-family: 'Space Mono', monospace;font-size: 10px;letter-spacing: 4px;color: var(--accent);margin-bottom: 12px}
+#projects .sec-title{font-family: 'Syne', sans-serif;font-size: clamp(32px, 4vw, 52px);font-weight: 800;letter-spacing: -2px;line-height: 1;margin-bottom: 60px}
+#projects .sec-title span{color: var(--accent)}
+#projects .projects-grid{display: grid;grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));gap: 24px}
+#projects .project-card{background: var(--card);border: 1px solid var(--border);border-radius: 4px;overflow: hidden;transition: border-color 0.3s;position: relative}
+#projects .project-card:hover{border-color: var(--accent)}
+#projects .project-img{height: 200px;background: var(--bg3);display: flex;align-items: center;justify-content: center;font-size: 48px;position: relative;overflow: hidden}
+#projects .project-img::after{content: '';position: absolute;inset: 0;background: linear-gradient(to bottom, transparent 50%, var(--bg3))}
+#projects .project-tag-featured{position: absolute;top: 16px;left: 16px;background: var(--accent);color: var(--bg);font-family: 'Space Mono', monospace;font-size: 9px;letter-spacing: 2px;padding: 4px 10px;border-radius: 2px;font-weight: 700}
+#projects .project-body{padding: 24px}
+#projects .project-title{font-family: 'Syne', sans-serif;font-size: 18px;font-weight: 700;margin-bottom: 8px}
+#projects .project-desc{font-size: 13px;line-height: 1.7;color: var(--muted);margin-bottom: 16px}
+#projects .project-tags{display: flex;flex-wrap: wrap;gap: 8px;margin-bottom: 20px}
+#projects .project-tag{font-family: 'Space Mono', monospace;font-size: 10px;color: var(--accent2);border: 1px solid rgba(167, 139, 250, 0.2);padding: 3px 10px;border-radius: 2px;letter-spacing: 1px}
+#projects .project-links{display: flex;flex-wrap:wrap;gap: 12px;align-items: center}
+#projects .project-link{font-family: 'Space Mono', monospace;font-size: 10px;letter-spacing: 2px;color: var(--accent);text-decoration: none;transition: opacity 0.2s}
+#projects .project-link:hover{opacity: 0.7}
+#projects .project-github-btn{display: inline-flex;align-items: center;gap: 6px;font-family: 'Space Mono', monospace;font-size: 9px;letter-spacing: 1px;color: var(--bg);background: var(--accent2);border: 1px solid var(--accent2);padding: 5px 12px;border-radius: 2px;text-decoration: none;transition: all 0.3s ease;font-weight: 700}
+#projects .project-github-btn:hover{background: transparent;color: var(--accent2);box-shadow: 0 0 10px rgba(167, 139, 250, 0.4);transform: translateY(-1px)}
+#projects .project-github-btn svg{fill: currentColor;width: 10px;height: 10px}
+@media (prefers-reduced-motion:no-preference){
+  #projects .reveal{transition:opacity .7s ease,translate .7s ease,border-color .3s}
+  #projects .reveal.pending{transition:none;opacity:0;translate:0 30px}
+  #projects .reveal-delay-1{transition-delay:.1s,.1s,0s}
+  #projects .reveal-delay-2{transition-delay:.2s,.2s,0s}
+}
