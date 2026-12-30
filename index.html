@@ -16,6 +16,7 @@
   <canvas id="sky" aria-hidden="true"></canvas>
   <div>
     <h1>Shivani Gholap</h1>
+    <p class="role">AI &amp; Machine Learning Engineer</p>
     <p>I’m a final-year AI and Machine Learning student at D. Y. Patil College of Engineering &amp; Technology, Kolhapur. I build applications with machine learning and generative AI.</p>
     <div class="actions">
       <a class="button" href="Shivani_Gholap_net_.pdf">View résumé</a>
@@ -187,7 +188,16 @@ if (window.Motion && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
 
   // Intro
   animate('header h1, header p, .actions', { opacity: [0, 1], y: [32, 0] }, { duration: 0.7, delay: stagger(0.15), ease: [0.22, 1, 0.36, 1] });
-  animate('header img', { opacity: [0, 1], scale: [0.9, 1], clipPath: ['inset(100% 0 0 0)', 'inset(0% 0 0 0)'] }, { duration: 1, delay: 0.3, ease: [0.22, 1, 0.36, 1] });
+  const portrait = document.querySelector('header img');
+  if (portrait) {
+    animate(portrait, { opacity: [0, 1], scale: [0.9, 1], clipPath: ['inset(100% 0 0 0)', 'inset(0% 0 0 0)'] }, { duration: 1, delay: 0.3, ease: [0.22, 1, 0.36, 1] })
+      .then(() => {
+        // Wait for Motion's final style write before exposing the outer ring.
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          portrait.style.removeProperty('clip-path');
+        }));
+      });
+  }
 
   // Reveal content as it scrolls into view
   document.querySelectorAll('section:not(#projects) h2, .item, dt, dd, #certifications li:not(details li), #contact p').forEach(el => {
